@@ -1,0 +1,25 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname=helvetica] ;
+edge [fontname=helvetica] ;
+0 [label=<UrbanPopulation_PercentageTotalPopulation &le; 75.05<br/>gini = 0.5<br/>samples = 31<br/>value = [25.5, 25.5]<br/>class = fracassa>, fillcolor="#e5813900"] ;
+1 [label=<gini = -0.0<br/>samples = 17<br/>value = [16.133, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<MobileCellularSubscriptions_per100Inhabitants &le; 131.5<br/>gini = 0.393<br/>samples = 14<br/>value = [9.367, 25.5]<br/>class = consegue>, fillcolor="#399de5a1"] ;
+0 -> 2 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+3 [label=<gini = 0.0<br/>samples = 8<br/>value = [7.286, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+2 -> 3 ;
+4 [label=<InternationalTrade_Balance_millionUSD &le; -5323.0<br/>gini = 0.14<br/>samples = 6<br/>value = [2.082, 25.5]<br/>class = consegue>, fillcolor="#399de5ea"] ;
+2 -> 4 ;
+5 [label=<gini = 0.0<br/>samples = 3<br/>value = [1.561, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+4 -> 5 ;
+6 [label=<AgriculturalProductionIndex_2004-2006equals100 &le; 108.0<br/>gini = 0.039<br/>samples = 3<br/>value = [0.52, 25.5]<br/>class = consegue>, fillcolor="#399de5fa"] ;
+4 -> 6 ;
+7 [label=<Economy_Services_PercentageOfGVA &le; 46.1<br/>gini = 0.075<br/>samples = 2<br/>value = [0.52, 12.75]<br/>class = consegue>, fillcolor="#399de5f5"] ;
+6 -> 7 ;
+8 [label=<gini = 0.0<br/>samples = 1<br/>value = [0.0, 12.75]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+7 -> 8 ;
+9 [label=<gini = 0.0<br/>samples = 1<br/>value = [0.52, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+7 -> 9 ;
+10 [label=<gini = 0.0<br/>samples = 1<br/>value = [0.0, 12.75]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+6 -> 10 ;
+}

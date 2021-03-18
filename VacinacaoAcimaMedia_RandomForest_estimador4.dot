@@ -1,0 +1,33 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname=helvetica] ;
+edge [fontname=helvetica] ;
+0 [label=<PopUsingImprovedSanitationFacilities_Percentage_UrbanAndRural &le; 0.025<br/>gini = 0.497<br/>samples = 33<br/>value = [23.8, 27.929]<br/>class = consegue>, fillcolor="#399de526"] ;
+1 [label=<UrbanPopulation_AverageGrowthRate_PercentageAnnual &le; 1.65<br/>gini = 0.384<br/>samples = 23<br/>value = [9.35, 26.714]<br/>class = consegue>, fillcolor="#399de5a6"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<BalancePayments_CurrentAccount_millionUSD &le; -5131.0<br/>gini = 0.298<br/>samples = 20<br/>value = [5.95, 26.714]<br/>class = consegue>, fillcolor="#399de5c6"] ;
+1 -> 2 ;
+3 [label=<gini = 0.0<br/>samples = 2<br/>value = [2.55, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+2 -> 3 ;
+4 [label=<PopUsingImprovedDrinkingWater_Percentage_Rural &le; 99.8<br/>gini = 0.2<br/>samples = 18<br/>value = [3.4, 26.714]<br/>class = consegue>, fillcolor="#399de5df"] ;
+2 -> 4 ;
+5 [label=<gini = 0.0<br/>samples = 13<br/>value = [0.0, 23.071]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+4 -> 5 ;
+6 [label=<LabourForceParticipation_PercentageFemalePopulation &le; 19.7<br/>gini = 0.499<br/>samples = 5<br/>value = [3.4, 3.643]<br/>class = consegue>, fillcolor="#399de511"] ;
+4 -> 6 ;
+7 [label=<gini = 0.0<br/>samples = 2<br/>value = [2.55, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+6 -> 7 ;
+8 [label=<Unemployment_PercentageLabourForce &le; 4.2<br/>gini = 0.307<br/>samples = 3<br/>value = [0.85, 3.643]<br/>class = consegue>, fillcolor="#399de5c4"] ;
+6 -> 8 ;
+9 [label=<gini = 0.0<br/>samples = 1<br/>value = [0.85, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+8 -> 9 ;
+10 [label=<gini = 0.0<br/>samples = 2<br/>value = [0.0, 3.643]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+8 -> 10 ;
+11 [label=<gini = 0.0<br/>samples = 3<br/>value = [3.4, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+1 -> 11 ;
+12 [label=<Education_PrimaryGrossEnrolRatio_MalesPer100Pop &le; 117.4<br/>gini = 0.143<br/>samples = 10<br/>value = [14.45, 1.214]<br/>class = fracassa>, fillcolor="#e58139ea"] ;
+0 -> 12 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+13 [label=<gini = 0.0<br/>samples = 9<br/>value = [14.45, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+12 -> 13 ;
+14 [label=<gini = -0.0<br/>samples = 1<br/>value = [0.0, 1.214]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+12 -> 14 ;
+}

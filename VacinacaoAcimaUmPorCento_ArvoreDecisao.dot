@@ -1,0 +1,13 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname=helvetica] ;
+edge [fontname=helvetica] ;
+0 [label=<Economy_Agriculture_PercentageOfEmployed &le; 1.1<br/>gini = 0.5<br/>samples = 51<br/>value = [25.5, 25.5]<br/>class = consegue>, fillcolor="#399de500"] ;
+1 [label=<FoodProductionIndex_2004-2006equals100 &le; 104.5<br/>gini = 0.194<br/>samples = 8<br/>value = [3.122, 25.5]<br/>class = consegue>, fillcolor="#399de5e0"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<gini = -0.0<br/>samples = 6<br/>value = [3.122, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+1 -> 2 ;
+3 [label=<gini = 0.0<br/>samples = 2<br/>value = [0.0, 25.5]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+1 -> 3 ;
+4 [label=<gini = 0.0<br/>samples = 43<br/>value = [22.378, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+0 -> 4 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+}

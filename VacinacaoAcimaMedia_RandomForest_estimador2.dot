@@ -1,0 +1,17 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname=helvetica] ;
+edge [fontname=helvetica] ;
+0 [label=<Economy_Agriculture_PercentageOfEmployed &le; 4.9<br/>gini = 0.499<br/>samples = 33<br/>value = [24.65, 26.714]<br/>class = consegue>, fillcolor="#399de514"] ;
+1 [label=<LifeExpectancyAtBirth_Male_Years &le; 79.95<br/>gini = 0.269<br/>samples = 17<br/>value = [5.1, 26.714]<br/>class = consegue>, fillcolor="#399de5ce"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<gini = 0.0<br/>samples = 13<br/>value = [0.0, 25.5]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+1 -> 2 ;
+3 [label=<PopulationAgeDistribution_Percentage_0-14 &le; 23.45<br/>gini = 0.311<br/>samples = 4<br/>value = [5.1, 1.214]<br/>class = fracassa>, fillcolor="#e58139c2"] ;
+1 -> 3 ;
+4 [label=<gini = 0.0<br/>samples = 3<br/>value = [5.1, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+3 -> 4 ;
+5 [label=<gini = 0.0<br/>samples = 1<br/>value = [0.0, 1.214]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+3 -> 5 ;
+6 [label=<gini = 0.0<br/>samples = 16<br/>value = [19.55, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+0 -> 6 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+}
