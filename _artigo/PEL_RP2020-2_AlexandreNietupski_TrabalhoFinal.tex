@@ -67,8 +67,8 @@
 \author{Engº. Alexandre Nietupski Cardoso}{cardoso.alexandre@posgraduacao.uerj.br}
 \address{Faculdade de Engenharia Elétrica, Programa de Pós-Graduação em Engenharia Eletrônica\\ Universidade do Estado do Rio de Janeiro\\ Rio de Janeiro, RJ, Brasil}
 
-\author{Prof. D.Sc. Jorge Luís Machado Do Amaral}{jamaral@uerj.br}
-\address{Faculdade de Engenharia Elétrica, Programa de Pós-Graduação em Engenharia Eletrônica\\ Universidade do Estado do Rio de Janeiro\\ Rio de Janeiro, RJ, Brasil}
+%\author{Prof. D.Sc. Jorge Luís Machado Do Amaral}{jamaral@uerj.br}
+%\address{Faculdade de Engenharia Elétrica, Programa de Pós-Graduação em Engenharia Eletrônica\\ Universidade do Estado do Rio de Janeiro\\ Rio de Janeiro, RJ, Brasil}
 
 % Com a opção 'journal' pode-se definir
 %\volume{X}
@@ -121,12 +121,12 @@ Pretende-se, aqui, identificar e elicitar relações que possam, com base em dad
 
 O experimento consistiu em avaliar dados sobre os processos de imunização da população em 105 diferentes países considerando informações de natureza socioeconômica mediante a criação de dois indicadores categóricos binários, a saber: se determinado país esteve conseguindo aplicar doses de vacina, independentemente da procedência do produto e, portanto, do número de doses necessárias para imunização completa, a uma razão superior a 1\% de sua população total (que chamaremos $T_{1\%}$); e se determinado país esteve conseguindo aplicar doses diárias, por milhão de habitantes, a uma taxa superior à média das taxas associadas a todos os países na amostra (dorante chamada $T_{mm}$). 
 
-A hipótese com a qual experimentamos é a de que seria possível, com a ajuda de um algoritmo de Aprendizado de Máquina, identificar atributos relevantes na definição de $T_{1\%}$ e $T_{mm}$. O exame consistiria na construção de um modelo preditivo, utilizando técnicas de Aprendizado de Máquina, no sentido de explicitar, dentre os atributos de natureza socioeconômica disponíveis no conjunto de dados de trabalho, aqueles que seriam os mais relevantes em um suposto esforço de predição das classes associadas a $T_{1\%}$ e $T_{mm}$. Por termos interesse na enunciação explícita destes atributos, optamos por construir o experimento usando algoritmos da família CART (\textit{Classification and Regression Trees}), mais especificamente Árvores de Decisão Binária e posteriormente, a título de exploração complementar, uma técnica de comitê, chamada \textit{Random Forest}. O uso de algoritmos do tipo CART em nosso experimento se justifica pelo fato dos preditores em Árvore serem simples de treinar e balancear mas, sobretudo, porque são explicáveis; de outra maneira, permitem fácil elicitação da forma como os atributos foram selecionados e balizados pelo algoritmo de treinamento para a construção do grafo de predição.
+A hipótese com a qual experimentamos é a de que seria possível, com a ajuda de um algoritmo de Aprendizado de Máquina, identificar atributos relevantes na definição de $T_{1\%}$ e $T_{mm}$. O exame consistiria na construção de um modelo preditivo, utilizando técnicas de Aprendizado de Máquina, no sentido de explicitar, dentre os atributos de natureza socioeconômica disponíveis no conjunto de dados de trabalho, aqueles que seriam os mais relevantes em um suposto esforço de predição das classes associadas a $T_{1\%}$ e $T_{mm}$. Por termos interesse na enunciação explícita destes atributos, optamos por construir o experimento usando algoritmos do tipo CART (\textit{Classification and Regression Trees}), mais especificamente Árvores de Decisão Binária e posteriormente, a título de exploração complementar, uma técnica de comitê, a \textit{Random Forest}. O uso de algoritmos do tipo CART em nosso experimento se justifica pelo fato dos preditores em Árvore serem simples de treinar e balancear mas, sobretudo, porque são explicáveis; de outra maneira, permitem fácil elicitação da forma como os atributos foram selecionados e balizados pelo algoritmo de treinamento para a construção do grafo de predição.
 
 
 \subsection{Bases de Dados Usadas}
 
-Em primeiro lugar, tomamos como entrada uma combinação de dois conjuntos de dados: o primeiro, descrevendo dados socioeconômicos associados a diversos países no mundo em levantamento da Organização das Nações Unidas de 2018 \cite{SRK2018}; e um outro, esse de atualização diária, com "retratos instantâneos" do cenário geral de vacinação em diversos países \cite{Preda2021}. Nossa intenção é procurar intuir se haveria uma combinação de fatores socioeconômicos que pudessem ser usados em um modelo de regressão que mostrasse generalização consistente com a taxa diária média de crescimento percentual de indivíduos que receberam alguma dose contra a população local, para um dado país. 
+Em primeiro lugar, tomamos como entrada uma combinação de dois conjuntos de dados: o primeiro, descrevendo dados socioeconômicos associados a diversos países no mundo em levantamento da Organização das Nações Unidas de 2018 \cite{SRK2018}; e um outro, esse de atualização diária, com "retratos instantâneos"\ do cenário geral de vacinação em diversos países \cite{Preda2021}. Nossa intenção é procurar intuir se haveria uma combinação de fatores socioeconômicos que pudessem ser usados em um modelo de regressão que mostrasse generalização consistente com a taxa diária média de crescimento percentual de indivíduos que receberam alguma dose contra a população local, para um dado país. 
 
 O conjunto de dados com informações socioeconômicos continha atributos notados de forma composta, ou seja: um mesmo atributo trazia mais de um dado, em sua anotação. Estes foram decompostos em atributos individuais ou simplificados, se em verdade fosse uma anotação numérica. A ideia era tratarmos o conjunto de maneira a termos informações de natureza numérica apenas, evitando, se possível, a necessidade da codificação numérica de variáveis categóricas, por exemplo. Isso foi feito para uma melhor acomodação dos dados frente a implementação dos algoritmos de treinamento que utilizamos.
 
@@ -160,9 +160,11 @@ $
 
 \vspace{4mm}
 
-Assim, temos nossas variáveis-objetivo. A coerção dos valores booleanos "verdadeiro" e "falso" a 1 e 0 foi feita de maneira a simplificarmos a submissão dos dados aos algoritmos de treinamento que experimentamos, na construção de nosso modelo de predição.
+Assim, temos nossas variáveis-objetivo. A coerção dos valores booleanos "verdadeiro"\ e "falso"\ a 1 e 0 foi feita de maneira a simplificarmos a submissão dos dados aos algoritmos de treinamento que experimentamos, na construção de nosso modelo de predição.
 
-\subsection{Construindo os Preditores}
+
+
+\section{Construindo os Preditores}
 
 De posse do conjunto de dados previamente limpo e acrescido das variáveis-objetivo $T_{1\%}$ e $T_{mm}$, seguimos com a separação dos dados da seguinte forma:
 
@@ -187,7 +189,7 @@ Primeiramente, experimentamos utilizar a implementação, no \textit{framework} 
 \vspace{2mm}
 
 \begin{table}[!htbp]
-	\caption{Melhores \textit{scores} obtidos com preditores do tipo "Árvore de Decisão" com diferentes valores de $max\_depth$, contra o conjunto de validação}
+	\caption{Melhores \textit{scores} obtidos com preditores do tipo "Árvore de Decisão"\ com diferentes valores de $max\_depth$, contra o conjunto de validação}
 	\begin{center}
 		\begin{tabular}{|c|c|c|}
 			\hline 
@@ -205,14 +207,14 @@ Primeiramente, experimentamos utilizar a implementação, no \textit{framework} 
 
 \vspace{2mm}
 
-Estes valores não se mostraram significativamente diferentes mediante validação cruzada, prática recomendada para conjuntos de dados de pequeno tamanho, como o nosso. 
+Estes valores não se mostraram significativamente diferentes mediante validação cruzada, prática recomendada para conjuntos de dados de pequeno tamanho, como o nosso. Isso porque, no particionamento do conjunto de dados original, acabamos por ficar com poucos dados disponíveis para treinamento dos preditores.
 
 Escolhidos os valores para limite de profundidade dos grafos, retreinamos os preditores e, desta vez, testamos seus \textit{scores} contra o subconjunto de testes; os \textit{scores} são os listados na Tabela \ref{tab:arvoredecisaoteste}:
 
 \vspace{2mm}
 	
 	\begin{table}[!htbp]		
-		\caption{Resultados dos preditores do tipo "Árvore de Decisão" contra o conjunto de dados de testes}
+		\caption{Resultados dos preditores do tipo "Árvore de Decisão"\ contra o conjunto de dados de testes}
 		\begin{center}		
 			\begin{tabular}{|c|c|c|}
 			\hline 
@@ -306,6 +308,48 @@ Da mesma forma, temos exemplos de Árvores membros do comitê gerado para a pred
 	\caption[Grafo associado a outro preditor para $T_{mm}$]{Grafo associado a outro preditor para $T_{mm}$}
 	\label{fig:vacinacaoacimamediareandomforestpreditor1}
 \end{figure}
+
+
+
+\section{Sobre os resultados obtidos}
+
+A despeito dos resultados relativamente pobres, sobretudo em relação ao indicador categórico $T_{1\%}$, este fortemente afetado pelo desbalanço de classes na amostra, foi-nos possível atingir o objetivo primário do experimento, que é emergir, com base nos dados de natureza socioeconômica, algum tipo de impressão que nos permita intuir se haveria padrões que explicassem o desempenho relativamente especial do programa de imunização de um país, frente a outro.
+
+Com base nas árvores que geramos, vemos que, tanto para $T_{1\%}$ como para $T_{mm}$, fatores relacionados à economia primária tendem a ser os mais relevantes na determinação destes indicadores. A Figura \ref{fig:vacinacaoacimaumporcentoarvoredecisao}, por exemplo, sugere que, com base nos dados que temos, países que tendem a empregar uma parcela muito pequena de sua população em atividade agrícola mas com algum crescimento de produção no setor tenderiam a conseguir distribuir e aplicar doses de vacina a mais de 1\% de sua população, por dia. 
+
+Já a Figura \ref{fig:vacinacaoacimamediaarvoredecisao} sugere que países onde a população está sendo vacinada a uma taxa de indivíduos por milhão de habitantes superior à média das nações contidas na amostra tendem a ter, na composição do Valor Acrescentado Bruto (\textit{Gross Value Added} - GVA), que é a diferença entre o que foi produzido e o que foi consumido pelo mercado interno - portanto, excedentes - uma participação pequena da atividade agrícola, assim como um baixo nível de endividamento externo.
+
+Entretanto, ausentes alguns dos atributos, que é o que fizemos quando da construção de comitês de árvores usando a técnica \textit{Random Forest}, outros tipos de "descobertas"\ podem emergir. Observe, por exemplo, o resultado obtido por um outro preditor do comitê, na Figura \ref{fig:vacinacaoacimamediareandomforestpreditor3}. Ali, sugere-se que, em países onde o acesso à água tratada pela população urbana é inferior a 97,5\% deste grupo, uma maior participação da atividade agrícola na composição do GVA pode implicar em melhores chances de que aquele país consiga sustentar um nível médio de vacinações por milhão de habitantes superior à média.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{fig/VacinacaoAcimaMedia_RandomForest_estimador3}
+	\caption[Mais um grafo associado a um preditor para $T_{mm}$]{Mais um grafo associado a um preditor para $T_{mm}$}
+	\label{fig:vacinacaoacimamediareandomforestpreditor3}
+\end{figure}
+
+Um último exemplo, este de um preditor para $T_{1\%}$ do comitê gerado com \textit{Random Forest}, cujo grafo é o mostrado na figura \ref{fig:vacinacaoacimaumporcentorandomforestpreditor2}. Aqui, sugere-se que, em países onde o número de espécies ameaçadas é baixo, a produção de alimentos não cresce muito e a média etária da população tende a ser mais alta, há uma grande chance de que se consiga vacinar as pessoas a uma taxa superior a 1\% de sua população, por dia.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2}
+	\caption[Mais um grafo associado a um preditor para $T_{1\%}$]{Mais um grafo associado a um preditor para $T_{1\%}$}
+	\label{fig:vacinacaoacimaumporcentorandomforestpreditor2}
+\end{figure}
+
+Como comentário final acerca dos exemplos mostrados, é salutar pontuar o quanto a experimentação com a técnica \textit{Random Forest} encerra duas lições importantes, no escopo de nossos motivos para a realização deste experimento:
+
+\begin{enumerate}
+	\item Um \textit{preditor individual} do comitê, construído com um subconjunto do conhecimento implícito de nossa amostra (ou seja, com apenas alguns dos atributos ali disponíveis) pode "opinar"\ de forma não exatamente diferente a um indivíduo humano que, por premissa, eventualmente não detém todo o conhecimento disponível no cenário de maneira a emitir pareceres "de bom \textit{score}".
+	\item Entretanto, \textit{a formação coletiva} de parecer naturalmente emersa do comitê permite que, de maneira geral, este preditor consiga atingir \textit{scores} mais altos do que seus membros, parcialmente cientes do universo constituído pelos atributos disponíveis no conjunto de dados, e mesmo dos preditores baseados em Árvores de Decisão Binária simples, estes com "acesso"\ à totalidade dos atributos disponíveis no conjunto de dados.
+\end{enumerate} 
+
+Concluímos, assim, que por meio do uso de algoritmos ditos "explicáveis"\ não somente podemos obter alguns indícios úteis do que pode influenciar um fenômeno, mesmo quando nos seja difícil obter preditores com alto grau de acurácia, como, também, podemos contemplar comportamentos que, sem qualquer surpresa, parecem imitar aspectos de processos de decisão humanos.
+
+
+\section{Oportunidades para Estudos Futuros}
+
+Os processos de vacinação sendo implementados pelos serviços de saúde em toda a parte sofrem por conta das incertezas decorrentes da grande demanda pelas vacinas, produtos desenvolvidos sob muita urgência e em produção ainda em escala incompatível com a satisfação das necessidades dos contratantes destes produtos. Porém, passado o tempo e estabilizando-se fluxos de produção e demanda, pode ser compensador aperfeiçoar este experimento e aplicar sobre uma base de dados com um maior número de anotações por país, visando regerar os resultados e verificar se é possível obter impressões mais seguras acerca de padrões de comportamento eventualmente elicitáveis por Aprendizado de Máquina.
 
 % 
 

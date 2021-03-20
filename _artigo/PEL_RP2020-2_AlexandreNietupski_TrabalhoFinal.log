@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.19 (TeX Live 2019/dev/Debian) (preloaded format=pdflatex 2020.3.22)  19 MAR 2021 21:22
+This is pdfTeX, Version 3.14159265-2.6-1.40.19 (TeX Live 2019/dev/Debian) (preloaded format=pdflatex 2020.3.22)  19 MAR 2021 23:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -356,7 +356,7 @@ LaTeX Font Info:    Try loading font information for T1+aess on input line 98.
 (/usr/share/texlive/texmf-dist/tex/latex/ae/t1aess.fd
 File: t1aess.fd 1997/11/16 Font definitions for T1/aess.
 )
-Underfull \vbox (badness 2080) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \hbox (badness 3088) in paragraph at lines 111--112
@@ -367,21 +367,21 @@ Underfull \hbox (badness 3088) in paragraph at lines 111--112
 
 
 ] [2]
-LaTeX Font Info:    Try loading font information for OMS+aer on input line 170.
+LaTeX Font Info:    Try loading font information for OMS+aer on input line 172.
 
 
 (/usr/share/texmf/tex/latex/R/tex/latex/omsaer.fd
 File: omsaer.fd 1999/12/27
 )
 LaTeX Font Info:    Font shape `OMS/aer/m/n' in size <10> not available
-(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 170.
+(Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 172.
 
-Underfull \hbox (badness 10000) in paragraph at lines 184--184
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
 [][]$\T1/aett/m/n/8 https : / / scikit-[]learn . org / stable / modules /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 184--184
+Underfull \hbox (badness 10000) in paragraph at lines 186--186
 [][]$\T1/aett/m/n/8 https : / / en . wikipedia . org / wiki / Decision _ tree _
 
  []
@@ -392,13 +392,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 184--184
 File: fig/VacinacaoAcimaUmPorCento_ArvoreDecisao.png Graphic file (type png)
 <use fig/VacinacaoAcimaUmPorCento_ArvoreDecisao.png>
 Package pdftex.def Info: fig/VacinacaoAcimaUmPorCento_ArvoreDecisao.png  used o
-n input line 236.
+n input line 238.
 (pdftex.def)             Requested size: 151.00752pt x 94.29561pt.
 <fig/VacinacaoAcimaMedia_ArvoreDecisao.png, id=34, 260.6538pt x 177.3024pt>
 File: fig/VacinacaoAcimaMedia_ArvoreDecisao.png Graphic file (type png)
 <use fig/VacinacaoAcimaMedia_ArvoreDecisao.png>
 Package pdftex.def Info: fig/VacinacaoAcimaMedia_ArvoreDecisao.png  used on inp
-ut line 247.
+ut line 249.
 (pdftex.def)             Requested size: 194.15205pt x 132.07013pt.
 <fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0.png, id=35, 597.23125pt x
  420.57124pt>
@@ -406,7 +406,7 @@ File: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0.png Graphic file (ty
 pe png)
 <use fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0.png>
 Package pdftex.def Info: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0.p
-ng  used on input line 282.
+ng  used on input line 284.
 (pdftex.def)             Requested size: 151.00752pt x 106.33618pt.
 <fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.png, id=36, 369.38pt x 26
 0.975pt>
@@ -414,7 +414,7 @@ File: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.png Graphic file (ty
 pe png)
 <use fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.png>
 Package pdftex.def Info: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.p
-ng  used on input line 289.
+ng  used on input line 291.
 (pdftex.def)             Requested size: 151.00752pt x 106.68983pt.
 <fig/VacinacaoAcimaMedia_RandomForest_estimador0.png, id=37, 1367.1075pt x 738.
 76pt>
@@ -422,7 +422,7 @@ File: fig/VacinacaoAcimaMedia_RandomForest_estimador0.png Graphic file (type pn
 g)
 <use fig/VacinacaoAcimaMedia_RandomForest_estimador0.png>
 Package pdftex.def Info: fig/VacinacaoAcimaMedia_RandomForest_estimador0.png  u
-sed on input line 298.
+sed on input line 300.
 (pdftex.def)             Requested size: 194.15205pt x 104.91367pt.
 <fig/VacinacaoAcimaMedia_RandomForest_estimador1.png, id=38, 559.08875pt x 420.
 57124pt>
@@ -430,11 +430,31 @@ File: fig/VacinacaoAcimaMedia_RandomForest_estimador1.png Graphic file (type pn
 g)
 <use fig/VacinacaoAcimaMedia_RandomForest_estimador1.png>
 Package pdftex.def Info: fig/VacinacaoAcimaMedia_RandomForest_estimador1.png  u
-sed on input line 305.
+sed on input line 307.
 (pdftex.def)             Requested size: 194.15205pt x 146.04701pt.
  [4 <./fig/VacinacaoAcimaUmPorCento_ArvoreDecisao.png> <./fig/VacinacaoAcimaMed
 ia_ArvoreDecisao.png> <./fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0.p
-ng>] (./PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.bbl
+ng>]
+<fig/VacinacaoAcimaMedia_RandomForest_estimador3.png, id=45, 1326.9575pt x 738.
+76pt>
+File: fig/VacinacaoAcimaMedia_RandomForest_estimador3.png Graphic file (type pn
+g)
+<use fig/VacinacaoAcimaMedia_RandomForest_estimador3.png>
+Package pdftex.def Info: fig/VacinacaoAcimaMedia_RandomForest_estimador3.png  u
+sed on input line 326.
+(pdftex.def)             Requested size: 194.15205pt x 108.08125pt.
+<fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2.png, id=46, 170.3163pt x 
+138.9993pt>
+File: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2.png Graphic file (ty
+pe png)
+<use fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2.png>
+Package pdftex.def Info: fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2.p
+ng  used on input line 335.
+(pdftex.def)             Requested size: 194.15205pt x 158.45447pt.
+ [5 <./fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.png> <./fig/Vacinac
+aoAcimaMedia_RandomForest_estimador0.png> <./fig/VacinacaoAcimaMedia_RandomFore
+st_estimador1.png> <./fig/VacinacaoAcimaMedia_RandomForest_estimador3.png>] (./
+PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 8--12
 []| | \T1/aer/m/n/10 Preda, G. (2021).  COVID-19
  []
@@ -464,42 +484,40 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--23
 \T1/aett/m/n/10 kaggle . com / sudalairajkumar /
  []
 
-) [5 <./fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1.png> <./fig/Vacina
-caoAcimaMedia_RandomForest_estimador0.png> <./fig/VacinacaoAcimaMedia_RandomFor
-est_estimador1.png>] (./PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.aux) ) 
+) [6 <./fig/VacinacaoAcimaUmPorCento_RandomForest_estimador2.png>]
+(./PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.aux) ) 
 Here is how much of TeX's memory you used:
- 4000 strings out of 492615
- 55315 string characters out of 6131390
- 142117 words of memory out of 5000000
- 7762 multiletter control sequences out of 15000+600000
+ 4012 strings out of 492615
+ 55988 string characters out of 6131390
+ 142133 words of memory out of 5000000
+ 7772 multiletter control sequences out of 15000+600000
  35137 words of font info for 71 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  41i,11n,29p,1757b,382s stack positions out of 5000i,500n,10000p,200000b,80000s
-</u
-sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/sha
-re/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fo
-nts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
-onts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
-/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.p
-fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr
-/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/t
-exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/t
-exmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-d
-ist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
-fonts/cm/cmtt8.pfb>
-Output written on PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.pdf (5 pages, 4
-00567 bytes).
+</usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.
+pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></u
+sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
+c/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfo
+nts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
+Output written on PEL_RP2020-2_AlexandreNietupski_TrabalhoFinal.pdf (6 pages, 4
+78670 bytes).
 PDF statistics:
- 111 PDF objects out of 1000 (max. 8388607)
- 73 compressed objects within 1 object stream
+ 117 PDF objects out of 1000 (max. 8388607)
+ 75 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 41 words of extra memory for PDF output out of 10000 (max. 10000000)
 
