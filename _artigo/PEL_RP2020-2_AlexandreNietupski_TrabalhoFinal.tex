@@ -1,0 +1,491 @@
+\documentclass[conference,harvard,brazil,english]{sbatex}
+\usepackage[utf8]{inputenc}	
+\usepackage{ae}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{graphicx}
+%
+% LaTeX2e class SBATeX
+%
+% Versão 1.0 alpha
+%   Walter Fetter Lages
+%   w.fetter@ieee.org
+%
+% Este arquivo sbai2013.tex é uma adaptação do arquivo revista.tex,
+% Versão: 1.0 alpha, desenvolvido por Maurício C. de Oliveira,
+% mcdeoliveira@ieee.org.
+%
+% As adaptações fazem com que, por default, sejam utilizadas
+% as opções adequadas para o formato do SBAI 2013, ao contrário do arquivo
+% revista.tex, que, por default, utiliza opções adequadas para o formato
+% da Revista da SBA.
+%
+%
+% --------------------------------------------------
+%
+% Para compilar este exemplo use a seqüência de comandos:
+%
+%     latex sbai2013
+%     bibtex sbai2013
+%     latex sbai2013
+%     latex sbai2013
+%
+% Para gerar um arquivo Postscript (.ps):
+%
+%     dvips -t a4 sbai2013
+%
+% Para gerar um arquivo Portable Document Format (.pdf):
+%
+%     dvips -Ppdf -t a4 sbai2013
+%     ps2pdf -dMaxSubsetPct=100 -dSubsetFonts=true -dEmbedAllFonts=true -dCompatibilityLevel=1.2 -sPAPERSIZE=a4 sbai2013.ps
+%
+% --------------------------------------------------
+%  Este arquivo foi testado no:
+%   - Windows: Miktex 2.9 + TeXnicCenter 1.0 Stable Release
+%   - Linux  : Tex Live 2007.dfsg.2-7ubuntu1.1 + Kile 2.0.83
+%              Tex Live 2007.dfsg.2-7ubuntu1.1 + Emacs 22 (GTK)
+% --------------------------------------------------
+%
+% --------------------------------------------------
+%  Estes comandos são necessários apenas para a
+%  a geração deste artigo exemplo. Eles não fazem
+%  parte do estilo SBATeX.
+% --------------------------------------------------
+\makeatletter
+\def\verbatim@font{\normalfont\ttfamily\footnotesize}
+\makeatother
+\usepackage{amsmath}
+% --------------------------------------------------
+
+
+\begin{document}
+
+% CABEÇALHO
+
+\title{Um Estudo sobre Campanhas de Vacina\c{c}\~ao contra a COVID-19 pelo Mundo}
+
+\author{Engº. Alexandre Nietupski Cardoso}{cardoso.alexandre@posgraduacao.uerj.br}
+\address{Faculdade de Engenharia Elétrica, Programa de Pós-Graduação em Engenharia Eletrônica\\ Universidade do Estado do Rio de Janeiro\\ Rio de Janeiro, RJ, Brasil}
+
+\author{Prof. D.Sc. Jorge Luís Machado Do Amaral}{jamaral@uerj.br}
+\address{Faculdade de Engenharia Elétrica, Programa de Pós-Graduação em Engenharia Eletrônica\\ Universidade do Estado do Rio de Janeiro\\ Rio de Janeiro, RJ, Brasil}
+
+% Com a opção 'journal' pode-se definir
+%\volume{X}
+%\numero{X}
+%\mes{Jan e Fev}
+%\ano{2010}
+% Caso contrário você verá um irritante aviso de
+% que estes valores não foram definidos.
+
+% \twocolumn apenas para conference
+\twocolumn[
+
+\maketitle
+
+\selectlanguage{english}
+\begin{abstract}
+  In a moment that COVID-19 and its associated subjects are relevant and global concerns, the public debate on specific fields related to the effort made by governments, research institutes and health organizations on deploying solutions to mitigate the pandemia's effects and risks is frequently deflected by noisy, biased opinions. Here, we would like to present a study examining a regional vaccination processes database through a machine learning approach to discover patterns that could lead us to emerge insights based on facts eventually hidden on data, in place of personal or group beliefs only, concerning the local vaccination programmes and their performance, around the world.   \end{abstract}
+
+\keywords{COVID-19, vaccination, artificial intelligence.}
+
+\selectlanguage{brazil}
+\begin{abstract}
+  Em um momento em que a COVID-19 e assuntos correlatos são uma preocupação global, o debate público sobre as iniciativas sustentadas por governos, instituições de pesquisa e organizações de saúde no sentido de implementar soluções visando mitigar os efeitos e riscos relacionados à pandemia é frequentemente distorcido por opiniões enviesadas ou ruidosas. Aqui, gostaríamos de apresentar um estudo calcado no exame de uma base de dados acerca de processos regionais de vacinação por meio de técnicas de aprendizado de máquinas, visando descobrir padrões que pudessem nos ajudar a fazer emergir percepções atinentes ao desempenho dos programas de vacinação em países mundo afora.
+\end{abstract}
+
+\keywords{COVID-19, vacinação, inteligência artificial.}
+]
+
+% CONTRIBUIÇÃO
+
+\selectlanguage{brazil}
+
+
+\section*{Motiva\c{c}\~ao}
+Em razão da crise sanitária decorrente da pandemia de COVID-19, grupos de pesquisa em todo o mundo concentraram-se no desenvolvimento de vacinas, muitas delas já de eficácia comprovada e em fase de produção em massa. Ao mesmo tempo, governos e organizações de saúde procuram implementar programas visando adquirir, distribuir e aplicar estas vacinas aos grupos populacionais sob seu escopo. Assim, por toda parte, iniciam-se os esforços de imunização das populações locais, cujo andamento é de grande interesse público sobretudo dada a urgência do processo \textit{versus} a relativa escassez de insumos e doses prontas para aplicação, e o que se pode aprender com as experiências de cada iniciativa. Entretanto, sendo a vacinação um forte ensejo popular em qualquer parte do mundo enquanto, por outro lado, um imenso repertório de consequências sociais e econômicas se manifesta, não é surpresa que o desempenho dos programas locais de imunização seja objeto de debates comparativos e manifestações por parte de grupos e indivíduos obviamente interessados, mas eventualmente afetados por vieses de entendimento e crenças os mais diversos, bem como municiados de diferentes graus de informação sobre o tema. Este trabalho visa investigar o processo de imunização tal como praticado em diferentes partes do mundo, examinando indicadores de andamento à luz de dados socioeconômicos e sob uma abordagem de Aprendizado de Máquinas, visando fazer emergir padrões que possam ajudar a esclarecer, afinal, se haveria tipos de fatores socioeconômicos que poderiam ajudar a explicar o desempenho dos programas de imunização em curso neste ou naquele país.
+
+
+\section{Descrição do Problema}
+
+A crise sanitária derivada da pandemia de COVID-19 têm desdobramentos sociais e econômicos de espécies e graus variados, por ter implicado na necessidade de paralisação ou reconfiguração de muitas atividades cuja natureza promoveria alastramento mais veloz da doença. Inevitavelmente, enquanto soluções científicas que habilitassem um caminho para a eventual extinção deste cenário estavam em desenvolvimento, tensões políticas e sociais, agravadas por um súbito desaquecimento e retração de várias atividades econômicas, suscitaram e sustentam debates e análises comparativas em que, frequentemente, opiniões competem com fatos na formação de juízo por indivíduos em diferentes posições decisórias no concernente à crise.
+
+Assim, as iniciativas de imunização nos diferentes países é objeto de interesse e apreciação do grande público, obviamente interessado e motivado em relação à questão. Em \cite{Sumner2020}, a título de exemplo, aprendemos que há um impacto especialmente intenso entre os grupos humanos mais pobres em relação aos desdobramentos das ações de \textit{lockdown} sobre suas atividades laborais, frequentemente sob a égide do trabalho informal. Outro exemplo pode ser visto em \cite{Reardon}, onde há uma discussão sobre os impactos da pandemia de COVID-19 sobre as cadeias de distribuição de alimentos.
+
+Adicionalmente, há uma hipótese popular de que existiriam relações mais ou menos evidentes entre o desempenho dos serviços de saúde de cada país na imunização de suas populações com estatísticas socioeconômicas locais. Entretanto, muito do debate em torno da questão parece mais calcado em intuição e/ou vieses de crença ou entendimento do que propriamente em bases informacionais consistentes.
+
+Pretende-se, aqui, identificar e elicitar relações que possam, com base em dados, contribuir para com a formação de juízo sobre o tema por parte de quem porventura pudesse manifestar interesse no tópico, não obstante a relativa complexidade da tarefa, sobretudo por ser este um cenário de crise e, portanto, não necessariamente dado a fatos que pudessem estar naturalmente correlacionados às estatísticas locais - influenciados, se muito. Assim, elegemos métricas de desempenho para o processo, visando verificar se seria possível emergir padrões na composição de atributos que eventualmente implicassem haver relação entre esta medida de desempenho e fatores socioeconômicos atinentes ao país em questão.
+
+
+\subsection{Metodologia}
+
+O experimento consistiu em avaliar dados sobre os processos de imunização da população em 105 diferentes países considerando informações de natureza socioeconômica mediante a criação de dois indicadores categóricos binários, a saber: se determinado país esteve conseguindo aplicar doses de vacina, independentemente da procedência do produto e, portanto, do número de doses necessárias para imunização completa, a uma razão superior a 1\% de sua população total (que chamaremos $T_{1\%}$); e se determinado país esteve conseguindo aplicar doses diárias, por milhão de habitantes, a uma taxa superior à média das taxas associadas a todos os países na amostra (dorante chamada $T_{mm}$). 
+
+A hipótese com a qual experimentamos é a de que seria possível, com a ajuda de um algoritmo de Aprendizado de Máquina, identificar atributos relevantes na definição de $T_{1\%}$ e $T_{mm}$. O exame consistiria na construção de um modelo preditivo, utilizando técnicas de Aprendizado de Máquina, no sentido de explicitar, dentre os atributos de natureza socioeconômica disponíveis no conjunto de dados de trabalho, aqueles que seriam os mais relevantes em um suposto esforço de predição das classes associadas a $T_{1\%}$ e $T_{mm}$. Por termos interesse na enunciação explícita destes atributos, optamos por construir o experimento usando algoritmos da família CART (\textit{Classification and Regression Trees}), mais especificamente Árvores de Decisão Binária e posteriormente, a título de exploração complementar, uma técnica de comitê, chamada \textit{Random Forest}. O uso de algoritmos do tipo CART em nosso experimento se justifica pelo fato dos preditores em Árvore serem simples de treinar e balancear mas, sobretudo, porque são explicáveis; de outra maneira, permitem fácil elicitação da forma como os atributos foram selecionados e balizados pelo algoritmo de treinamento para a construção do grafo de predição.
+
+
+\subsection{Bases de Dados Usadas}
+
+Em primeiro lugar, tomamos como entrada uma combinação de dois conjuntos de dados: o primeiro, descrevendo dados socioeconômicos associados a diversos países no mundo em levantamento da Organização das Nações Unidas de 2018 \cite{SRK2018}; e um outro, esse de atualização diária, com "retratos instantâneos" do cenário geral de vacinação em diversos países \cite{Preda2021}. Nossa intenção é procurar intuir se haveria uma combinação de fatores socioeconômicos que pudessem ser usados em um modelo de regressão que mostrasse generalização consistente com a taxa diária média de crescimento percentual de indivíduos que receberam alguma dose contra a população local, para um dado país. 
+
+O conjunto de dados com informações socioeconômicos continha atributos notados de forma composta, ou seja: um mesmo atributo trazia mais de um dado, em sua anotação. Estes foram decompostos em atributos individuais ou simplificados, se em verdade fosse uma anotação numérica. A ideia era tratarmos o conjunto de maneira a termos informações de natureza numérica apenas, evitando, se possível, a necessidade da codificação numérica de variáveis categóricas, por exemplo. Isso foi feito para uma melhor acomodação dos dados frente a implementação dos algoritmos de treinamento que utilizamos.
+
+Os dois conjuntos de dados foram combinados utilizando-se o código de identificação de países descrito na norma ISO3166-3 \cite{ISO2015} como chave, produzindo uma base de dados única com atributos sobre os processos de vacinação e informações socioeconômicas relacionados a 105 nações. Este atributo não estava presente no conjunto de dados de informações socioeconômicas originalmente, tendo sido manualmente inserido, ali, como parte do processo de preparação dos dados para análise.
+
+Para a determinação de $T_{1\%}$ e $T_{mm}$ , usamos o atributo \textit{Daily Vaccinations per Million}, que traduz o número de doses aplicadas por milhão de habitantes, em cada país. Assim, sendo $V_{dpm}$ a média trimada a 10\% deste atributo para cada país e $\overline{V}_{dpm}$, a média trimada a 10\% de todos os valores de $V_{dpm}$ no conjunto de dados, temos que, para cada observação no conjunto,
+
+\vspace{4mm}
+
+$
+T_{1\%} = 
+	\begin{cases}
+		1, & \mbox{ se } \frac{V_{dpm}}{10^{4}} >= 1.0 \\
+		0, & \mbox{ caso contrário. }
+	\end{cases}
+$
+
+\vspace{4mm}
+
+e, da mesma forma, temos que
+
+\vspace{4mm}
+
+$
+T_{mm} = 
+\begin{cases}
+1, & \mbox{ se } V_{dpm} >= \overline{V}_{dpm} \\
+0, & \mbox{ caso contrário. }
+\end{cases}
+$
+
+\vspace{4mm}
+
+Assim, temos nossas variáveis-objetivo. A coerção dos valores booleanos "verdadeiro" e "falso" a 1 e 0 foi feita de maneira a simplificarmos a submissão dos dados aos algoritmos de treinamento que experimentamos, na construção de nosso modelo de predição.
+
+\subsection{Construindo os Preditores}
+
+De posse do conjunto de dados previamente limpo e acrescido das variáveis-objetivo $T_{1\%}$ e $T_{mm}$, seguimos com a separação dos dados da seguinte forma:
+
+\begin{itemize}
+	\item Separamos as colunas em séries individuais, uma necessidade dado o conjunto de bibliotecas utilizadas na construção de nossos modelos de predição \footnote{A saber, as bibliotecas do \textit{framework} \textbf{Scikit-learn} (\url{https://scikit-learn.org}), que implementam funções para o suporte a operações em Aprendizado de Máquina para a linguagem Python.}.
+	\item Descartamos, do conjunto de atributos, aqueles que não nos interessavam na análise, dado que usaríamos apenas os atributos socioeconômicos, a saber: o código ISO dos países; seus nomes; a região em que estão; os fornecedores das vacinas em uso naquele país; a data em que iniciaram o processo de vacinação; e o número de vacinas aplicadas por dia, por milhão de habitantes (\textit{Daily Vaccinations per Million}, que usamos apenas na definição das variáveis-objetivo).
+	\item Finalmente, implementamos dois processos de particionamento dos conjuntos de atributos e de variáveis-objetivo: o primeiro, visando separar estes conjuntos em subconjuntos de \textit{design} e de teste; e o segundo, visando separar o subconjunto de \textit{design} em outros, de treinamento e validação. Em ambos os casos, usamos um fator de 0.70 para o particionamento. 
+\end{itemize}
+
+Alguns fatos importantes sobre o conjunto:
+
+\begin{enumerate}
+	\item Os dados acerca dos processos de vacinação de que dispúnhamos continham anotações que remontavam a dezembro de 2020, quando nações como o Reino Unido e a Lituânia iniciaram seus processos de vacinação, até o final de fevereiro de 2021, aqui já com muitos países com seus processos em andamento.
+	\item Para ambas as variáveis-objetivo escolhidas, tivemos problemas de balanceamento, nos obrigando a utilizar ponderação de classes quando do treinamento dos preditores \footnote{Pois apenas 45 dos 105 países aplicavam mais vacinas do que a média de todos os países na amostra naquele período ($T_{mm}$); e apenas 4 deles aplicavam, diariamente, um número de doses superior a 1\% de sua população total ($T_{1\%}$).}.
+\end{enumerate}
+
+É importante notar que o desbalanço entre classes para ambas as variáveis-objetivo preeleitas, e em especial $T_{1\%}$ (sim: 4; não: 101), por si, sugeria que a construção de um preditor confiável, não enviesado, não seria trivial; mesmo assim, como nossa intenção era, sobretudo, tirar proveito das propriedades declarativas dos algoritmos CART - ou, de outra maneira, do fato de serem \textit{explicáveis} - seguimos com o experimento, apenas tomando o cuidado de configurarmos o processo de maneira a balancear os casos, durante o treinamento, penalizando a contribuição das classes mais numerosas, aplicando-lhes pesos inversamente proporcionais às suas frequências, na partição de treinamento do conjunto de \textit{design}.
+
+Primeiramente, experimentamos utilizar a implementação, no \textit{framework} Scikit-learn, do algoritmo Árvore Binária de Decisão \footnote{\url{https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier}}. Visando escolher, para $T_{1\%}$ e $T_{mm}$ , um limite para o tamanho da busca em profundidade na construção do grafo de predição, variamos o parâmetro \textit{max\_depth} entre valores de 2 a 10, confrontando o \textit{score} do grafo resultante em uma tentativa de predição junto aos dados de validação, procurando escolher o melhor valor. Usamos, aqui, a medida de impureza Gini \footnote{\url{https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity}}, como critério de qualidade para as divisões buscadas pelo algoritmo. Os resultados obtidos são os mostrados na Tabela \ref{tab:arvoredecisaovalidacao}:
+
+
+\vspace{2mm}
+
+\begin{table}[!htbp]
+	\caption{Melhores \textit{scores} obtidos com preditores do tipo "Árvore de Decisão" com diferentes valores de $max\_depth$, contra o conjunto de validação}
+	\begin{center}
+		\begin{tabular}{|c|c|c|}
+			\hline 
+			& \textit{score} & $max\_depth$ \\ 
+			\hline 
+			$T_{1\%}$ & 0.90 & 2 \\ 
+			\hline 
+			$T_{mm}$ & 0.68 & 4 \\ 
+			\hline 
+		\end{tabular} 
+	\label{tab:arvoredecisaovalidacao}	
+	\end{center}
+\end{table}
+
+
+\vspace{2mm}
+
+Estes valores não se mostraram significativamente diferentes mediante validação cruzada, prática recomendada para conjuntos de dados de pequeno tamanho, como o nosso. 
+
+Escolhidos os valores para limite de profundidade dos grafos, retreinamos os preditores e, desta vez, testamos seus \textit{scores} contra o subconjunto de testes; os \textit{scores} são os listados na Tabela \ref{tab:arvoredecisaoteste}:
+
+\vspace{2mm}
+	
+	\begin{table}[!htbp]		
+		\caption{Resultados dos preditores do tipo "Árvore de Decisão" contra o conjunto de dados de testes}
+		\begin{center}		
+			\begin{tabular}{|c|c|c|}
+			\hline 
+			& \textit{score}  \\ 
+			\hline 
+			$T_{1\%}$ & 0.94 \\ 
+			\hline 
+			$T_{mm}$ & 0.69 \\ 
+			\hline 
+			\end{tabular} 
+		\label{tab:arvoredecisaoteste}		
+		\end{center}	
+	\end{table}
+	
+\vspace{2mm}
+
+O aparente desempenho superior do preditor para $T_{1\%}$, a despeito de ter uma condição de parada mais restritiva no concernente à profundidade máxima autorizada ao grafo, pode ser melhor entendida examinando-se o diagrama do grafo resultante, mostrado na Figura \ref{fig:vacinacaoacimaumporcentoarvoredecisao}:
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{fig/VacinacaoAcimaUmPorCento_ArvoreDecisao}
+	\caption[Grafo de predição para $T_{1\%}$]{Grafo de predição para $T_{1\%}$}
+	\label{fig:vacinacaoacimaumporcentoarvoredecisao}
+\end{figure}
+
+Notamos que, aqui, mesmo com poucos níveis, a medida de impureza atinge o valor 0, indicando que todas as observações ali contempladas já estariam associadas a uma certa classe, para $T_{1\%}$. De outra maneira, o modelo ressente-se do grande desbalanço entre as classes, onde o atributo usando na primeira divisão constitui, em si, um bom palpite para uma hipótese ingênua (no caso, que países que tendem a vacinar mais do que 1\% de seus cidadãos por dia têm um percentual pequeno de sua população trabalhando em atividade agrícola).
+
+Para $T_{mm}$, obtivemos o grafo mostrado na Figura \ref{fig:vacinacaoacimamediaarvoredecisao}.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{fig/VacinacaoAcimaMedia_ArvoreDecisao}
+	\caption[Grafo de predição para $T_{mm}$]{Grafo de predição para $T_{mm}$}
+	\label{fig:vacinacaoacimamediaarvoredecisao}
+\end{figure}
+
+Novamente, temos que a Gini vai a zero em quase todos os nós terminais do grafo, indicando que, mesmo limitado a quatro níveis sucessivos de particionamento, o preditor é quase exaustivo.
+
+A última etapa de nosso teste foi experimentar construir um preditor usando uma técnica de comitê. Usamos, então, a abordagem chamada \textit{Random Forest} que, em um cenário de classificação, consiste em conjugar o resultado de várias Árvores de Decisão construídas com um subconjunto aleatório de atributos do conjunto de dados, retornando a classe resultante mais frequente apontada pelas árvores de decisão do comitê ou, de outro modo, retorna a moda dos resultados das Árvores de Decisão geradas. Uma grande vantagem decorrente da técnica é que, via de regra, a tendência natural dos algoritmos de tipo CART gerarem modelos sobreajustados (\textit{overfitted}) é atenuada aqui. Os resultados encontrados foram os listados na Tabela \ref{tab:randomforestscores}: 
+
+\vspace{2mm}
+
+	
+\begin{table}[!htbp]	
+	\caption{\textit{Scores} obtidos com a técnica \textit{Random Forest}}
+	\begin{center}
+	\begin{tabular}{|c|c|c|}
+		\hline 
+		& \textit{score}  \\ 
+		\hline 
+		$T_{1\%}$ & 0.97 \\ 
+		\hline 
+		$T_{mm}$ & 0.78 \\ 
+		\hline 
+	\end{tabular} 
+	\label{tab:randomforestscores}	
+	\end{center}
+\end{table}
+
+
+\vspace{2mm}
+
+Aqui, tem-se à disposição os grafos de múltiplos preditores, a exemplo dos mostrados nas Figuras \ref{fig:vacinacaoacimaumporcentorandomforestpreditor0} e \ref{fig:vacinacaoacimaumporcentorandomforestpreditor1}, para $T_{1\%}$.
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{fig/VacinacaoAcimaUmPorCento_RandomForest_estimador0}
+	\caption[Grafo associado a um preditor para $T_{1\%}$ usando \textit{Random Forest}]{Grafo associado a um preditor para $T_{1\%}$ usando \textit{Random Forest}}
+	\label{fig:vacinacaoacimaumporcentorandomforestpreditor0}
+\end{figure}
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.7\linewidth]{fig/VacinacaoAcimaUmPorCento_RandomForest_estimador1}
+	\caption[Grafo associado a outro preditor para $T_{1\%}$ usando \textit{Random Forest}]{Grafo associado a outro preditor para $T_{1\%}$ usando \textit{Random Forest}}
+	\label{fig:vacinacaoacimaumporcentorandomforestpreditor1}
+\end{figure}
+
+Da mesma forma, temos exemplos de Árvores membros do comitê gerado para a predição para $T_{mm}$ nas Figuras \ref{fig:vacinacaoacimamediareandomforestpreditor0} e \ref{fig:vacinacaoacimamediareandomforestpreditor1}:
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{fig/VacinacaoAcimaMedia_RandomForest_estimador0}
+	\caption[Grafo associado a um preditor para $T_{mm}$]{Grafo associado a um preditor para $T_{mm}$}
+	\label{fig:vacinacaoacimamediareandomforestpreditor0}
+\end{figure}
+
+\begin{figure}[!htbp]
+	\centering
+	\includegraphics[width=0.9\linewidth]{fig/VacinacaoAcimaMedia_RandomForest_estimador1}
+	\caption[Grafo associado a outro preditor para $T_{mm}$]{Grafo associado a outro preditor para $T_{mm}$}
+	\label{fig:vacinacaoacimamediareandomforestpreditor1}
+\end{figure}
+
+% 
+
+\section*{Agradecimentos}
+Gostaria de agradecer a meus colegas e professores do Programa de Pós-Graduação em Engenharia Eletrônica da Universidade do Estado do Rio de Janeiro, e em especial ao Professor Dr. Jorge Luís Machado do Amaral, que, em sua cadeira Reconhecimento de Padrões, nos educou e instrumentalizou nos métodos que nos permitiram realizar o experimento aqui descrito.
+
+% BIBLIOGRAFIA
+\bibliography{bibliografia}
+
+%\newpage
+%
+%\appendix
+%
+%\section{Descrição de Atributos contidos nos conjuntos de dados originais}
+%
+%Dois conjuntos de dados foram utilizados neste trabalho, ambos disponíveis no site de concursos Kaggle: o \textit{COVID-19 World Vaccination Progress} \cite{Preda2021} e o \textit{Country Statistics - UNData} \cite{SRK2018}. O atributo comum, utilizado para a combinação destes conjuntos, foi o código ISO 3166-3 \cite{ISO2015}, presente no conjunto de dados com informações acerca de vacinação desde a fonte, e adicionado manualmente por nós no conjunto de dados com informações socioeconômicas.
+%
+%\subsection*{COVID-19 World Vaccination Progress}
+%
+%Conjunto de dados de atualização diária e domínio público, com informações sobre campanhas de imunização à COVID-19 em curso pelo mundo, com dados remontando a 2020-11-30. Seus atributos estão descritos na tabela \ref{tab:tabela1}.
+%
+%\begin{table}[!htbp]
+%	\caption{Atributos do conjunto de dados \textit{COVID-19 World Vaccination Progress}}
+%	\centering{\tiny 
+%		\begin{tabularx}{\textwidth}{l c X}
+%			\toprule
+%			\textbf{nome} & \textbf{tipo} & \textbf{descrição} \\ 
+%			\midrule
+%			country & texto & nome do país \\ 
+%			\midrule 
+%			iso\_code & texto & código ISO do país \\ 
+%			\midrule
+%			date & data & data em formato ISO \\ 
+%			\midrule 
+%			total\_vaccinations & numérico & total acumulado de doses aplicadas no país \\ 
+%			\midrule 
+%			people\_vaccinated & numérico & total acumulado de pessoas que já receberam doses no país  \\ 
+%			\midrule 
+%			people\_fully\_vaccinated & numérico & total acumulado de pessoas que já receberam todas as doses necessárias, no país \\ 
+%			\midrule 
+%			daily\_vaccinations\_raw & numérico & doses aplicadas, para uma data em um país (dados sem tratamento)\\ 
+%			\midrule 
+%			daily\_vaccinations & numérico & doses aplicadas, para uma data em um país \\ 
+%			\midrule 
+%			total\_vaccinations\_per\_hundred & numérico & número de doses aplicadas, em termos percentuais, contra a população do país \\ 
+%			\midrule 
+%			people\_vaccinated\_per\_hundred & numérico & percentual acumulado de pessoas que já receberam doses, contra a população do país \\ 
+%			\midrule 
+%			people\_fully\_vaccinated\_per\_hundred & numérico & percentual acumulado de pessoas que já receberam todas as doses necessárias, contra a população do país \\ 
+%			\midrule 
+%			daily\_vaccinations\_per\_million & numérico & razão (em partes por milhão) entre o número de vacinações contra a população do país, para uma certa data \\ 
+%			\midrule 
+%			vaccines & texto & a carteira de vacinas em uso naquele país \\ 
+%			\midrule 
+%			source\_name & texto & a instituição que provisionou os dados de uma certa observação \\ 
+%			\midrule 
+%			source\_website & URL & o website da instituição que provisionou os dados de uma certa observação \\ 
+%			\bottomrule 
+%		\end{tabularx}
+%		\label{tab:tabela1}
+%	}
+%\end{table}
+%
+%\subsection*{Country Statistics - UNData}
+%
+%Conjunto de dados de domínio público contendo a compilação de alguns indicadores socioeconômicos associados a 229 países, regiões e territórios, derivado de informação disponibilizada pela Divisão de Estatística das Nações Unidas \footnote{URL:   \url{http://data.un.org}}. Contém indicadores econômicos, sociais, de meio-ambiente, infraestruturais e outros, referentes ao ano de 2018 salvo indicação contrária, cujos atributos são descritos na tabela \ref{tab:tabela2}.
+%
+%\begin{table}[!htbp]
+%	\caption{Atributos do conjunto de dados \textit{Country Statistics - UNData}}
+%	\centering{\tiny 
+%		\begin{tabularx}{\textwidth}{l c X}
+%			\toprule
+%			\textbf{nome} & \textbf{tipo} & \textbf{descrição} \\ 
+%			\midrule
+%			country & texto & o nome do país \\ 
+%			\midrule
+%			Region & texto & a região à qual pertence o país \\ 
+%			\midrule
+%			Surface area (km2) & texto & a superfície do país, em km$^{2}$ \\ 
+%			\midrule
+%			Population in thousands (2017) & numérico & a população do país, em milhares de pessoas, em 2017 \\ 
+%			\midrule
+%			Population density (per km2, 2017) & numérico & a densidade populacional do país por km$^{2}$, em 2017 \\ 
+%			\midrule
+%			Sex ratio (m per 100 f, 2017) & numérico & a proporção entre gêneros na população do país, em homens para cada 100 mulheres, em 2017 \\ 
+%			\midrule
+%			GDP: Gross domestic product (million current US\$) & numérico & Produto Interno Bruto em 2018 (ano da publicação), em dólares americanos \\ 
+%			\midrule
+%			GDP growth rate (annual \%, const. 2005 prices) & texto & Produto Interno Bruto, crescimento percentual em relação ao ano de 2005 \\ 
+%			\midrule
+%			GDP per capita (current US\$) & numérico & Produto Interno Bruto em 2018 (ano da publicação) em dólares americanos\\ 
+%			\midrule
+%			Economy: Agriculture (\% of GVA) & texto & Agricultura, contribuição percentual ao Valor Acrescentado Bruto \\ 
+%			\midrule
+%			Economy: Industry (\% of GVA) & numérico & Indústria, contribuição percentual ao Valor Acrescentado Bruto \\ 
+%			\midrule
+%			Economy: Services and other activity (\% of GVA) & numérico & Serviços e outras atividades, contribuição percentual ao Valor Acrescentado Bruto \\ 
+%			\midrule
+%			Employment: Agriculture (\% of employed) & texto & Empregabilidade: Agricultura, percentual sobre total de pessoas empregadas \\ 
+%			\midrule
+%			Employment: Industry (\% of employed) & texto & Empregabilidade: Indústria, percentual sobre total de pessoas empregadas \\ 
+%			\midrule
+%			Employment: Services (\% of employed) & texto & Empregabilidade: Serviços e afins, percentual sobre total de pessoas empregadas \\ 
+%			\midrule
+%			Unemployment (\% of labour force) & textual & Desemprego, percentual sobre o total da força de trabalho \\ 
+%			\midrule
+%			Labour force participation (female/male pop. \%) & texto & Proporção percentual, por gênero, da força de trabalho frente à população total \\ 
+%			\midrule
+%			Agricultural production index (2004-2006=100) & numérico & Índice de produção agrícola, em referência ao período entre 2004 e 2006 \\ 
+%			\midrule
+%			Food production index (2004-2006=100) & numérico & Índice de produção de alimentos, em referência ao período entre 2004 e 2006 \\ 
+%			\midrule
+%			International trade: Exports (million US\$) & texto & Balança Comercial, Exportações em milhões de dólares americanos \\ 
+%			\midrule
+%			International trade: Imports (million US\$) & texto & Balança Comercial, Importações em milhões de dólares americanos \\ 
+%			\midrule
+%			International trade: Balance (million US\$) & texto & Balança Comercial, Saldo em milhões de dólares americanos \\ 
+%			\midrule
+%			Balance of payments, current account (million US\$) & texto & Balanço de pagamentos (BOP), corrente, em milhões de dólares americanos \\ 
+%			\midrule
+%			Population growth rate (average annual \%) & texto & Taxa percentual anual média de crescimento populacional \\ 
+%			\midrule
+%			Urban population (\% of total population) & numérico & Percentual da população que vive em áreas urbanas \\ 
+%			\midrule
+%			Urban population growth rate (average annual \%) & texto & Crescimento percentual anual médio da população urbana \\ 
+%			\midrule
+%			Fertility rate, total (live births per woman) & texto & Índice de fertilidade em termos de nascimentos por população de mulheres \\ 
+%			\midrule
+%			Life expectancy at birth (females/males, years) & texto & Expectativa de vida ao nascer, proporção entre homens e mulheres, em anos \\ 
+%			\midrule
+%			Population age distribution (0-14 / 60+ years, \%) & texto & Percentual entre jovens (até 14 anos de idade) e idosos (com mais de sessenta anos de idade), na população \\ 
+%			\midrule
+%			International migrant stock (000/\% of total pop.) & texto & Percentual de imigrantes internacionais no país, frente o total da populaçãos \\ 
+%			\midrule
+%			Refugees and others of concern to UNHCR (in thousands) & texto & Número de refugiados ou outros casos de pessoas sob o escopo do Alto-Comissariado das Nações Unidas para os Refugiados, em milhares \\ 
+%			\midrule
+%			Infant mortality rate (per 1000 live births & texto & Taxa de mortalidade infantil, em óbitos por milhares de nascimentos \\ 
+%			\midrule
+%			Health: Total expenditure (\% of GDP) & numérico & Gastos totais em Saúde, percentual sobre o Produto Interno Bruto \\ 
+%			\midrule
+%			Health: Physicians (per 1000 pop.) & texto & Número de médicos por milhar de habitantes \\ 
+%			\midrule
+%			Education: Government expenditure (\% of GDP) & texto & Gastos totais em Educação, percentual sobre o Produto Interno Bruto \\ 
+%			\midrule
+%			Education: Primary gross enrol. ratio (f/m per 100 pop.) & texto & Educação, engajamento no Ensino Fundamental, proporção de gênero por 100 habitantes \\ 
+%			\midrule
+%			Education: Secondary gross enrol. ratio (f/m per 100 pop.) & texto & Educação, engajamento no Ensino Médio, proporção de gênero por 100 habitantes \\ 
+%			\midrule
+%			Education: Tertiary gross enrol. ratio (f/m per 100 pop.) & texto & Educação, engajamento no Ensino Superior, proporção de gênero por 100 habitantes \\ 
+%			\midrule
+%			Seats held by women in national parliaments \% & numérico & Percentual de parlamentares mulheres \\ 
+%			\midrule
+%			Mobile-cellular subscriptions (per 100 inhabitants) & texto & Número de conexões telefônicas móveis para cada 100 habitantes \\ 
+%			\midrule
+%			Mobile-cellular subscriptions (per 100 inhabitants) & texto & Número de conexões telefônicas móveis para cada 100 habitantes (repetido) \\ 
+%			\midrule
+%			Individuals using the Internet (per 100 inhabitants) & numérico & Número de indivíduos com acesso à Internet \\ 
+%			\midrule
+%			Threatened species (number) & texto & (Meio Ambiente) Número de espécies ameaçadas \\ 
+%			\midrule
+%			Forested area (\% of land area) & texto & (Meio Ambiente) Percentual de área florestal, sobre o território\\ 
+%			\midrule
+%			CO2 emission estimates (million tons/tons per capita) & numérico & Nível de emissão de CO$_{2}$, em milhões de toneladas por toneladas por habitante \\ 
+%			\midrule
+%			Energy production, primary (Petajoules) & numérico & Produção energética advinda de fontes primárias, em petajoules. \\ 
+%			\midrule
+%			Energy supply per capita (Gigajoules) & texto & Potencial energético por habitante, em gigajoules \\ 
+%			\midrule
+%			Pop. using improved drinking water (urban/rural, \%) & texto & Percentual da população urbana e rural com acesso a água tratada \\ 
+%			\midrule
+%			Pop. using improved sanitation facilities (urban/rural, \%) & texto & Percentual da população urbana e rural com acesso a saneamento básico \\ 
+%			\midrule
+%			Net Official Development Assist. received (\% of GNI) & numérico & Montante comprometido em forma de crédito para desenvolvimento em relação à Renda Interna Bruta \\ 
+%			\bottomrule 
+%		\end{tabularx}
+%		\label{tab:tabela2}
+%	}
+%\end{table}
+
+
+
+
+\end{document}

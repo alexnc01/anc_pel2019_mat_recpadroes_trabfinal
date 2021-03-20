@@ -1,0 +1,31 @@
+\begin{thebibliography}{xx}
+
+\harvarditem{ISO}{2015}{ISO2015}
+ISO, G.  \harvardyearleft 2015\harvardyearright .
+\newblock Country codes and codes for their subdivisions,
+  \url{https://www.iso.org/iso-3166-country-codes}.
+
+\harvarditem{Preda}{2021}{Preda2021}
+Preda, G.  \harvardyearleft 2021\harvardyearright .
+\newblock {COVID-19 World Vaccination Progress},
+  \url{https://www.kaggle.com/gpreda/covid-world-vaccination-progress}.
+
+\harvarditem[Reardon et~al.]{Reardon, Bellemare \harvardand\
+  Zilberman}{n.d.}{Reardon}
+Reardon, T., Bellemare, M.~F. \harvardand\ Zilberman, D.  \harvardyearleft
+  n.d.\harvardyearright .
+\newblock How covid-19 may disrupt food supply chains in developing countries.
+
+\harvarditem{(SRK)}{2018}{SRK2018}
+(SRK), S.~R.  \harvardyearleft 2018\harvardyearright .
+\newblock Country statistics - undata,
+  \url{https://www.kaggle.com/sudalairajkumar/undata-country-profiles}.
+
+\harvarditem[Sumner et~al.]{Sumner, Ortiz-Juarez \harvardand\
+  Hoy}{2020}{Sumner2020}
+Sumner, A., Ortiz-Juarez, E. \harvardand\ Hoy, C.  \harvardyearleft
+  2020\harvardyearright .
+\newblock Precarity and the pandemic: Covid-19 and poverty incidence,
+  intensity, and severity in developing countries.
+
+\end{thebibliography}
