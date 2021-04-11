@@ -1,0 +1,33 @@
+digraph Tree {
+node [shape=box, style="filled, rounded", color="black", fontname=helvetica] ;
+edge [fontname=helvetica] ;
+0 [label=<Economy_Agriculture_PercentageOfEmployed &le; 0.146<br/>gini = 0.493<br/>samples = 31<br/>value = [22.768, 28.826]<br/>class = consegue>, fillcolor="#399de536"] ;
+1 [label=<InternationalMigrantStock_PercentageTotalPopulation &le; 0.621<br/>gini = 0.322<br/>samples = 21<br/>value = [7.286, 28.826]<br/>class = consegue>, fillcolor="#399de5bf"] ;
+0 -> 1 [labeldistance=2.5, labelangle=45, headlabel="True"] ;
+2 [label=<PopulationAgeDistribution_Percentage_60more &le; 0.919<br/>gini = 0.236<br/>samples = 19<br/>value = [4.554, 28.826]<br/>class = consegue>, fillcolor="#399de5d7"] ;
+1 -> 2 ;
+3 [label=<SexRatio2017_Mper100F &le; 0.287<br/>gini = 0.199<br/>samples = 18<br/>value = [3.643, 28.826]<br/>class = consegue>, fillcolor="#399de5df"] ;
+2 -> 3 ;
+4 [label=<gini = 0.0<br/>samples = 1<br/>value = [1.821, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+3 -> 4 ;
+5 [label=<Economy_Services_PercentageOfEmployed &le; 0.924<br/>gini = 0.112<br/>samples = 17<br/>value = [1.821, 28.826]<br/>class = consegue>, fillcolor="#399de5ef"] ;
+3 -> 5 ;
+6 [label=<CO2emissionEstimates_millionTonsPerTonsPerCapita &le; 0.011<br/>gini = 0.059<br/>samples = 16<br/>value = [0.911, 28.826]<br/>class = consegue>, fillcolor="#399de5f7"] ;
+5 -> 6 ;
+7 [label=<gini = 0.0<br/>samples = 13<br/>value = [0.0, 25.5]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+6 -> 7 ;
+8 [label=<ThreatenedSpecies_Number &le; 0.383<br/>gini = 0.337<br/>samples = 3<br/>value = [0.911, 3.326]<br/>class = consegue>, fillcolor="#399de5b9"] ;
+6 -> 8 ;
+9 [label=<gini = 0.0<br/>samples = 2<br/>value = [0.0, 3.326]<br/>class = consegue>, fillcolor="#399de5ff"] ;
+8 -> 9 ;
+10 [label=<gini = -0.0<br/>samples = 1<br/>value = [0.911, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+8 -> 10 ;
+11 [label=<gini = -0.0<br/>samples = 1<br/>value = [0.911, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+5 -> 11 ;
+12 [label=<gini = -0.0<br/>samples = 1<br/>value = [0.911, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+2 -> 12 ;
+13 [label=<gini = -0.0<br/>samples = 2<br/>value = [2.732, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+1 -> 13 ;
+14 [label=<gini = -0.0<br/>samples = 10<br/>value = [15.482, 0.0]<br/>class = fracassa>, fillcolor="#e58139ff"] ;
+0 -> 14 [labeldistance=2.5, labelangle=-45, headlabel="False"] ;
+}
